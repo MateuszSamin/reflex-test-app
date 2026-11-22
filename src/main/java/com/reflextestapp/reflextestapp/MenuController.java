@@ -1,0 +1,57 @@
+package com.reflextestapp.reflextestapp;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+
+public class MenuController {
+    private enum TestsList{
+        SIMPLE_VISUAL("Prosty wzrokowy"),
+        SIMPLE_AUDIO("Prosty słuchowy"),
+        CHOICE_VISUAL("Złożony wzrokowy"),
+        CHOICE_AUDIO("Złożony słuchowy");
+
+        private final String label;
+
+        TestsList(String label) {
+            this.label = label;
+        }
+
+        @Override
+        public String toString() {
+            return label;
+        }
+    }
+
+    @FXML private ListView<TestsList> testList;
+    @FXML private Label descriptionLabel;
+    @FXML private Button openButton;
+
+    @FXML
+    private void initialize(){
+        testList.getItems().setAll(TestsList.values());
+
+        testList.getSelectionModel().selectedItemProperty().addListener(
+                (observable, previous, selected) -> showDescription(selected)
+        );
+        testList.getSelectionModel().selectFirst();
+    }
+
+    private void showDescription(TestsList selected){
+        String instruction = switch (selected){
+            case SIMPLE_VISUAL -> "Naciśnij spację, gdy pojawi się zielone koło.";
+            case SIMPLE_AUDIO -> "Naciśnij spację, gdy usłyszysz ton.";
+            case CHOICE_VISUAL -> "Naciśnij A dla koła albo L dla trójkąta.";
+            case CHOICE_AUDIO -> "Naciśnij A dla niskiego tonu albo L dla wysokiego.";
+            default -> "";
+        };
+
+        descriptionLabel.setText(instruction);
+    }
+
+    public void openSelectedTest(ActionEvent actionEvent) {
+        System.out.println(TestsList.SIMPLE_VISUAL.label);
+    }
+}
