@@ -1,10 +1,12 @@
 package com.reflextestapp.reflextestapp;
-
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+
+import java.io.IOException;
 
 public class MenuController {
     private enum TestsList{
@@ -40,6 +42,7 @@ public class MenuController {
     }
 
     private void showDescription(TestsList selected){
+        if (selected == null) { descriptionLabel.setText(""); return; }
         String instruction = switch (selected){
             case SIMPLE_VISUAL -> "Naciśnij spację, gdy pojawi się zielone koło.";
             case SIMPLE_AUDIO -> "Naciśnij spację, gdy usłyszysz ton.";
@@ -51,7 +54,22 @@ public class MenuController {
         descriptionLabel.setText(instruction);
     }
 
-    public void openSelectedTest(ActionEvent actionEvent) {
-        System.out.println(TestsList.SIMPLE_VISUAL.label);
+    public void openSelectedTest() {
+        TestsList selected = testList.getSelectionModel().getSelectedItem();
+
+        if(selected == null){
+            descriptionLabel.setText("Wybierz test");
+            return;
+        }
+
+        try{
+            Parent testView = FXMLLoader.load(
+                    MenuController.class.getResource("simple-visual-test-view.fxml")
+            );
+            openButton.getScene().setRoot(testView);
+        } catch(IOException exception){
+            descriptionLabel.setText("Nie udało się wczytać ekranu testu.");
+            exception.printStackTrace();
+        }
     }
 }
