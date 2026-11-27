@@ -9,7 +9,7 @@ import javafx.scene.control.ListView;
 import java.io.IOException;
 
 public class MenuController {
-    private enum TestsList{
+    enum TestsList{
         SIMPLE_VISUAL("Prosty wzrokowy"),
         SIMPLE_AUDIO("Prosty słuchowy"),
         CHOICE_VISUAL("Złożony wzrokowy"),
@@ -63,10 +63,14 @@ public class MenuController {
         }
 
         try{
-            Parent testView = FXMLLoader.load(
-                    MenuController.class.getResource("simple-visual-test-view.fxml")
+            FXMLLoader loader = new FXMLLoader(
+                    MenuController.class.getResource("test-view.fxml")
             );
+
+            Parent testView = loader.load();
+            TestController controller = loader.getController();
             openButton.getScene().setRoot(testView);
+            controller.start(selected);
         } catch(IOException exception){
             descriptionLabel.setText("Nie udało się wczytać ekranu testu.");
             exception.printStackTrace();
