@@ -70,7 +70,7 @@ public class MenuController {
             Parent testView = loader.load();
             TestController controller = loader.getController();
             openButton.getScene().setRoot(testView);
-            controller.start(selected);
+            controller.start(selected, descriptionLabel.getText());
         } catch(IOException exception){
             descriptionLabel.setText("Nie udało się wczytać ekranu testu.");
             exception.printStackTrace();

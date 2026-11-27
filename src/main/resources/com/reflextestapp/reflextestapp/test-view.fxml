@@ -10,5 +10,7 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
     <Label fx:id="titleLabel" />
+    <Label fx:id="description" />
+    <Button text="Rozpocznij test" fx:id="runTest" onAction="#runTest" />
     <Button text="Wróć do menu" fx:id="backToMenu" onAction="#backToMenu" />
 </VBox>
