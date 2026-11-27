@@ -1,6 +1,5 @@
 package com.reflextestapp.reflextestapp;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -16,29 +15,46 @@ public class TestController {
     @FXML private Label titleLabel;
     @FXML private Label description;
 
-    public void start(MenuController.TestsList type, String description){
+    private MenuController.TestsList type;
+
+    public void start(MenuController.TestsList type, String description) {
+        this.type = type;
         titleLabel.setText(type.toString());
-        this.description.setText(description + " Najpierw przjedziesz sesje testową zanim rozpocznie się prawdziwa gra. Naciśnij start jak będziesz gotowy");
+        this.description.setText(description
+                + "\n\nNajpierw przejdziesz sesję szkoleniową, a potem rozpocznie się test właściwy."
+                + "\nNaciśnij „Rozpocznij test”, gdy będziesz gotowy.");
     }
 
     public void backToMenu() {
-        try{
+        try {
             Parent menuView = FXMLLoader.load(
                     Objects.requireNonNull(TestController.class.getResource("menu-view.fxml"))
             );
             backToMenu.getScene().setRoot(menuView);
-        } catch (IOException exception){
+        } catch (IOException exception) {
             exception.printStackTrace();
         }
     }
 
     public void runTest() {
-        try{
-            Parent runTestView = FXMLLoader.load(
-                    Objects.requireNonNull(TestController.class.getResource("run-test-view.fxml"))
+        String fxmlFile = switch (type) {
+            case SIMPLE_VISUAL -> "simple-visual-test-view.fxml";
+            default -> null;
+        };
+        if (fxmlFile == null) {
+            description.setText("Ten test nie jest jeszcze gotowy.");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    Objects.requireNonNull(TestController.class.getResource(fxmlFile))
             );
-            runTest.getScene().setRoot(runTestView);
-        } catch (IOException exception){
+            Parent testView = loader.load();
+            TestScreen screen = loader.getController();
+            runTest.getScene().setRoot(testView);
+            screen.start();
+        } catch (IOException exception) {
             exception.printStackTrace();
         }
     }
