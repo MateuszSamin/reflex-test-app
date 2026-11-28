@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
 
+<?import javafx.scene.layout.HBox?>
 <VBox alignment="CENTER" spacing="24"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -14,8 +15,10 @@
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" style="-fx-font-size: 16px;"/>
-    <Circle fx:id="lamp" radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>
+    <Label fx:id="infoLabel" wrapText="true" styleClass="info" textAlignment="CENTER"/>
+    <HBox styleClass="lamp-housing" alignment="CENTER" maxWidth="-Infinity">
+        <Circle fx:id="lamp" radius="70" fill="#555555" styleClass="lamp"/>
+    </HBox>
     <Button fx:id="actionButton" visible="false" focusTraversable="false"/>
 
 </VBox>

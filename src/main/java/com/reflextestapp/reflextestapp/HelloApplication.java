@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class HelloApplication extends Application {
     @Override
@@ -14,7 +15,10 @@ public class HelloApplication extends Application {
                 HelloApplication.class.getResource("menu-view.fxml")
         );
         Scene scene = new Scene(loader.load(), 620, 440);
-        stage.setTitle("Hello!");
+        scene.getStylesheets().add(
+                Objects.requireNonNull(HelloApplication.class.getResource("style.css")).toExternalForm()
+        );
+        stage.setTitle("DriverReflex");
         stage.setScene(scene);
         stage.show();
     }

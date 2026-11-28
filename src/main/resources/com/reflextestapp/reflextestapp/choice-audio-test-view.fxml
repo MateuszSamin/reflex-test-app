@@ -13,6 +13,6 @@
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" style="-fx-font-size: 16px;"/>
+    <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" styleClass="info"/>
     <Button fx:id="actionButton" visible="false" focusTraversable="false"/>
 </VBox>

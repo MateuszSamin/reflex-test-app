@@ -16,11 +16,11 @@
     </padding>
 
     <Label text="Wybierz test"
-           style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+           styleClass="title"/>
 
     <ListView fx:id="testList" prefHeight="120"/>
 
-    <Label fx:id="descriptionLabel" wrapText="true"/>
+    <Label fx:id="descriptionLabel" styleClass="info" wrapText="true"/>
 
     <Button fx:id="openButton"
             text="Otwórz test"

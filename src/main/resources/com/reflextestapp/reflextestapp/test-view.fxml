@@ -12,8 +12,8 @@
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
     </padding>
-    <Label fx:id="titleLabel" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-    <Label fx:id="description" wrapText="true" textAlignment="CENTER"/>
+    <Label fx:id="titleLabel" styleClass="title"/>
+    <Label fx:id="description" styleClass="info" wrapText="true" textAlignment="CENTER"/>
     <Button text="Rozpocznij test" fx:id="runTest" onAction="#runTest"/>
-    <Button text="Wróć do menu" fx:id="backToMenu" onAction="#backToMenu"/>
+    <Button text="Wróć do menu" styleClass="secondary" fx:id="backToMenu" onAction="#backToMenu"/>
 </VBox>

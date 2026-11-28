@@ -1,0 +1,80 @@
+
+.root {
+    -accent: #e10600;
+    -panel:  #1f1f2b;
+    -fx-background-color: linear-gradient(to bottom, #1f1f2b, #0d0d12);
+    -fx-font-family: "Helvetica Neue", "Arial";
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: #f0f0f0;
+}
+
+.title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-font-style: italic;
+    -fx-text-fill: white;
+    -fx-border-color: transparent transparent -accent transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 0 0 6 0;
+}
+
+.info {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+}
+
+.button {
+    -fx-background-color: -accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 0;
+    -fx-padding: 10 28;
+    -fx-cursor: hand;
+}
+.button:hover   { -fx-background-color: #ff2a1a; }
+.button:pressed { -fx-background-color: #a80400; }
+
+.button.secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: #888888;
+    -fx-text-fill: #cccccc;
+}
+.button.secondary:hover {
+    -fx-border-color: white;
+    -fx-text-fill: white;
+}
+
+.list-view {
+    -fx-background-color: -panel;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #333333;
+}
+.list-cell {
+    -fx-background-color: -panel;
+    -fx-text-fill: #dddddd;
+    -fx-padding: 10 12;
+}
+.list-cell:filled:hover    { -fx-background-color: #2a2a38; }
+.list-cell:filled:selected {
+    -fx-background-color: -accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.lamp-housing {
+    -fx-background-color: #111111;
+    -fx-background-radius: 12;
+    -fx-border-color: #333333;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 20 30;
+}
+.lamp {
+    -fx-stroke: black;
+    -fx-stroke-width: 6;
+    -fx-effect: dropshadow(gaussian, black, 15, 0.4, 0, 4);
+}
