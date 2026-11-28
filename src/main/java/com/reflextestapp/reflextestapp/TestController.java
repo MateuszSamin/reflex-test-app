@@ -39,6 +39,7 @@ public class TestController {
     public void runTest() {
         String fxmlFile = switch (type) {
             case SIMPLE_VISUAL -> "simple-visual-test-view.fxml";
+            case SIMPLE_AUDIO -> "simple-audio-test-view.fxml";
             default -> null;
         };
         if (fxmlFile == null) {

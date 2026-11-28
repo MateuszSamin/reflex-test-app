@@ -9,7 +9,7 @@
 <VBox alignment="CENTER" spacing="24"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.reflextestapp.reflextestapp.SimpleVisualTest">
+      fx:controller="com.reflextestapp.reflextestapp.SimpleVisualTestController">
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
