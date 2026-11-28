@@ -38,7 +38,7 @@ public class ChoiceVisualTestController extends ReactionTestController {
 
     @Override
     protected String waitText() {
-        return "Lewa lampka → A, prawa lampka → L";
+        return "Lewa lampka -> A, prawa lampka -> L";
     }
 
     @Override
