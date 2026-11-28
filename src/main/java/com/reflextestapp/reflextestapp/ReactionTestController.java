@@ -11,10 +11,7 @@ import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 
 public abstract class ReactionTestController implements TestScreen {
     private static final int TRAINING_TRIALS = 3;
@@ -134,7 +131,10 @@ public abstract class ReactionTestController implements TestScreen {
         }
         String summary = reactionTimes.isEmpty()
                 ? "Brak poprawnych reakcji."
-                : String.format("Średni czas reakcji: %.0f ms", sum / reactionTimes.size());
+                : String.format("Średni czas reakcji: %.0f ms\nNajlepszy czas: %.0f ms\nNajgorszy czas: %.0f ms",
+                sum / reactionTimes.size(),
+                Collections.min(reactionTimes),
+                Collections.max(reactionTimes));
         showMessage("Koniec testu.\n" + summary + "\nBłędy: " + errors + " z " + TEST_TRIALS,
                 "Wróć do menu", this::backToMenu);
     }

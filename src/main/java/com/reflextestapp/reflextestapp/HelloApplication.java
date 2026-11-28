@@ -14,7 +14,7 @@ public class HelloApplication extends Application {
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("menu-view.fxml")
         );
-        Scene scene = new Scene(loader.load(), 620, 440);
+        Scene scene = new Scene(loader.load(), 1020, 740);
         scene.getStylesheets().add(
                 Objects.requireNonNull(HelloApplication.class.getResource("style.css")).toExternalForm()
         );
