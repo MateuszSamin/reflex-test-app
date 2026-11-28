@@ -84,9 +84,18 @@ public abstract class ReactionTestController implements TestScreen {
         });
     }
 
+    protected boolean isReactionKey(KeyCode code) {
+        return code == KeyCode.SPACE;
+    }
+
+    protected KeyCode correctKey() {
+        return KeyCode.SPACE;
+    }
+
     private void onKeyPressed(KeyEvent event) {
         long now = System.nanoTime();
-        if (event.getCode() != KeyCode.SPACE) {
+        KeyCode code = event.getCode();
+        if (!isReactionKey(code)) {
             return;
         }
 
@@ -94,6 +103,11 @@ public abstract class ReactionTestController implements TestScreen {
             errors++;
             endTrial("Za wcześnie!");
         } else if (phase == Phase.STIMULUS) {
+            if (code != correctKey()) {
+                errors++;
+                endTrial("Zły klawisz!");
+                return;
+            }
             double ms = (now - stimulusTime) / 1_000_000.0;
             reactionTimes.add(ms);
             endTrial(String.format("%.0f ms", ms));
