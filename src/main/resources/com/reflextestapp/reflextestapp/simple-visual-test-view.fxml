@@ -19,7 +19,7 @@
     <Label fx:id="infoLabel" wrapText="true" styleClass="info" textAlignment="CENTER"/>
     <TableView fx:id="resultsTable" visible="false" managed="false"
                prefHeight="220" maxWidth="420" focusTraversable="false"/>
-    <HBox styleClass="lamp-housing" alignment="CENTER" maxWidth="-Infinity">
+    <HBox fx:id="lampBox" styleClass="lamp-housing" alignment="CENTER" maxWidth="-Infinity">
         <Circle fx:id="lamp" radius="70" fill="#555555" styleClass="lamp"/>
     </HBox>
     <Button fx:id="actionButton" visible="false" focusTraversable="false"/>

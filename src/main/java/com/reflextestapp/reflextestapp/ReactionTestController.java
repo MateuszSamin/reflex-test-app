@@ -42,6 +42,7 @@ public abstract class ReactionTestController implements TestScreen {
     protected abstract String waitText();
 
     protected void onExit() { }
+    protected void showStimulusArea(boolean show) { }
 
     @Override
     public void start() {
@@ -55,8 +56,9 @@ public abstract class ReactionTestController implements TestScreen {
         trialNumber = 0;
         errors = 0;
         reactionTimes.clear();
-        trials.clear();          // nowe
+        trials.clear();
         showTable(false);
+        showStimulusArea(true);
         actionButton.setVisible(false);
         nextTrial();
     }
@@ -148,6 +150,7 @@ public abstract class ReactionTestController implements TestScreen {
                 Collections.max(reactionTimes));
         resultsTable.getItems().setAll(trials);
         showTable(true);
+        showStimulusArea(false);
         showMessage("Koniec testu.\n" + summary + "\nBłędy: " + errors + " z " + TEST_TRIALS,
                 "Wróć do menu", this::backToMenu);
     }
@@ -194,7 +197,7 @@ public abstract class ReactionTestController implements TestScreen {
 
     private void showTable(boolean show) {
         resultsTable.setVisible(show);
-        resultsTable.setManaged(show);   // niewidoczna tabela nie zajmuje miejsca
+        resultsTable.setManaged(show);
     }
 
     @FXML

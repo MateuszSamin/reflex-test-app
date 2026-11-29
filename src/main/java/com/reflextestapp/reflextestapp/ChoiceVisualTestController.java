@@ -2,6 +2,7 @@ package com.reflextestapp.reflextestapp;
 
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
@@ -14,6 +15,7 @@ public class ChoiceVisualTestController extends ReactionTestController {
     @FXML
     private Circle leftLamp;
     @FXML private Circle rightLamp;
+    @FXML private HBox lampBox;
 
     private final Random random = new Random();
     private boolean leftSide;
@@ -23,6 +25,12 @@ public class ChoiceVisualTestController extends ReactionTestController {
         leftLamp.setFill(LAMP_OFF);
         rightLamp.setFill(LAMP_OFF);
         leftSide = random.nextBoolean();
+    }
+
+    @Override
+    protected void showStimulusArea(boolean show) {
+        lampBox.setVisible(show);
+        lampBox.setManaged(show);
     }
 
     @Override
