@@ -7,6 +7,7 @@
 <?import javafx.scene.shape.Circle?>
 
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TableView?>
 <VBox alignment="CENTER" spacing="24"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -16,6 +17,8 @@
     </padding>
 
     <Label fx:id="infoLabel" wrapText="true" styleClass="info" textAlignment="CENTER"/>
+    <TableView fx:id="resultsTable" visible="false" managed="false"
+               prefHeight="220" maxWidth="420" focusTraversable="false"/>
     <HBox styleClass="lamp-housing" alignment="CENTER" maxWidth="-Infinity">
         <Circle fx:id="lamp" radius="70" fill="#555555" styleClass="lamp"/>
     </HBox>

@@ -1,11 +1,14 @@
 package com.reflextestapp.reflextestapp;
 
 import javafx.animation.PauseTransition;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
@@ -19,9 +22,9 @@ public abstract class ReactionTestController implements TestScreen {
 
     private enum Phase { MESSAGE, WAITING, STIMULUS, FEEDBACK }
 
-    @FXML
-    protected Label infoLabel;
+    @FXML protected Label infoLabel;
     @FXML protected Button actionButton;
+    @FXML protected TableView<TrialResult> resultsTable;
 
     private final Random random = new Random();
     private final List<Double> reactionTimes = new ArrayList<>();
@@ -31,6 +34,7 @@ public abstract class ReactionTestController implements TestScreen {
     private int trialNumber;
     private int errors;
     private long stimulusTime;
+    private final List<TrialResult> trials = new ArrayList<>();
 
     protected abstract void prepareTrial();
     protected abstract void showStimulus();
@@ -42,6 +46,7 @@ public abstract class ReactionTestController implements TestScreen {
     @Override
     public void start() {
         infoLabel.getScene().setOnKeyPressed(this::onKeyPressed);
+        setupTable();
         startBlock(true);
     }
 
@@ -50,6 +55,8 @@ public abstract class ReactionTestController implements TestScreen {
         trialNumber = 0;
         errors = 0;
         reactionTimes.clear();
+        trials.clear();          // nowe
+        showTable(false);
         actionButton.setVisible(false);
         nextTrial();
     }
@@ -77,6 +84,7 @@ public abstract class ReactionTestController implements TestScreen {
         phase = Phase.STIMULUS;
         after(1500, () -> {
             errors++;
+            recordTrial(null, "Za późno");
             endTrial("Za późno – brak reakcji");
         });
     }
@@ -98,15 +106,18 @@ public abstract class ReactionTestController implements TestScreen {
 
         if (phase == Phase.WAITING) {
             errors++;
+            recordTrial(null, "Za wcześnie");
             endTrial("Za wcześnie!");
         } else if (phase == Phase.STIMULUS) {
             if (code != correctKey()) {
                 errors++;
+                recordTrial(null, "Zły klawisz");
                 endTrial("Zły klawisz!");
                 return;
             }
             double ms = (now - stimulusTime) / 1_000_000.0;
             reactionTimes.add(ms);
+            recordTrial(ms, "OK");
             endTrial(String.format("%.0f ms", ms));
         }
     }
@@ -135,6 +146,8 @@ public abstract class ReactionTestController implements TestScreen {
                 sum / reactionTimes.size(),
                 Collections.min(reactionTimes),
                 Collections.max(reactionTimes));
+        resultsTable.getItems().setAll(trials);
+        showTable(true);
         showMessage("Koniec testu.\n" + summary + "\nBłędy: " + errors + " z " + TEST_TRIALS,
                 "Wróć do menu", this::backToMenu);
     }
@@ -154,6 +167,34 @@ public abstract class ReactionTestController implements TestScreen {
         actionButton.setText(buttonText);
         actionButton.setOnAction(_ -> action.run());
         actionButton.setVisible(true);
+    }
+
+    private void recordTrial(Double ms, String status) {
+        trials.add(new TrialResult(trialNumber, ms, status));
+    }
+
+    private void setupTable() {
+        TableColumn<TrialResult, String> numberCol = new TableColumn<>("Próba");
+        numberCol.setCellValueFactory(data ->
+                new SimpleStringProperty(String.valueOf(data.getValue().number())));
+
+        TableColumn<TrialResult, String> timeCol = new TableColumn<>("Czas [ms]");
+        timeCol.setCellValueFactory(data -> {
+            Double ms = data.getValue().timeMs();
+            return new SimpleStringProperty(ms == null ? "–" : String.format("%.0f", ms));
+        });
+
+        TableColumn<TrialResult, String> statusCol = new TableColumn<>("Wynik");
+        statusCol.setCellValueFactory(data ->
+                new SimpleStringProperty(data.getValue().status()));
+
+        resultsTable.getColumns().setAll(List.of(numberCol, timeCol, statusCol));
+        resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+    }
+
+    private void showTable(boolean show) {
+        resultsTable.setVisible(show);
+        resultsTable.setManaged(show);   // niewidoczna tabela nie zajmuje miejsca
     }
 
     @FXML

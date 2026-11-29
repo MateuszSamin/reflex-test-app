@@ -13,6 +13,8 @@
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
     <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" styleClass="info"/>
+    <TableView fx:id="resultsTable" visible="false" managed="false"
+               prefHeight="220" maxWidth="420" focusTraversable="false"/>
     <HBox alignment="CENTER" spacing="80">
         <Circle fx:id="leftLamp"  radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>
         <Circle fx:id="rightLamp" radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>

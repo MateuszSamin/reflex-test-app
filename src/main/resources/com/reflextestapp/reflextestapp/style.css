@@ -78,3 +78,26 @@
     -fx-stroke-width: 6;
     -fx-effect: dropshadow(gaussian, black, 15, 0.4, 0, 4);
 }
+
+.table-view {
+    -fx-background-color: -panel;
+    -fx-border-color: #333333;
+}
+.table-view .column-header,
+.table-view .column-header-background {
+    -fx-background-color: #111111;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: -panel;
+}
+.table-row-cell:odd {
+    -fx-background-color: #262634;
+}
+.table-cell {
+    -fx-text-fill: #dddddd;
+    -fx-alignment: center;
+}

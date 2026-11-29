@@ -5,6 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.control.TableView?>
 <VBox alignment="CENTER" spacing="24"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -14,5 +15,7 @@
     </padding>
 
     <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" styleClass="info"/>
+    <TableView fx:id="resultsTable" visible="false" managed="false"
+               prefHeight="220" maxWidth="420" focusTraversable="false"/>
     <Button fx:id="actionButton" visible="false" focusTraversable="false"/>
 </VBox>
