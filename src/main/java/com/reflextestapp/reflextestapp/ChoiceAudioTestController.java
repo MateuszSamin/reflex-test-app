@@ -61,6 +61,9 @@ public class ChoiceAudioTestController extends ReactionTestController {
         return "Czekaj na dźwięk, Wysoki ton -> A, Niski ton -> L";
     }
 
+    @Override protected MenuController.TestsList testType() { return MenuController.TestsList.CHOICE_AUDIO; }
+
+    @Override
     protected boolean isReactionKey(KeyCode code) {
         return code == KeyCode.A || code == KeyCode.L;
     }
@@ -68,5 +71,11 @@ public class ChoiceAudioTestController extends ReactionTestController {
     @Override
     protected KeyCode correctKey() {
         return isToneHigh ? KeyCode.A : KeyCode.L;
+    }
+
+    @Override
+    protected void onExit(){
+        toneHigh.close();
+        toneLow.close();
     }
 }

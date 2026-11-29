@@ -93,6 +93,7 @@
 }
 .table-row-cell {
     -fx-background-color: -panel;
+    -fx-table-cell-border-color: #333333;   /* ciemne linie między kolumnami zamiast białych */
 }
 .table-row-cell:odd {
     -fx-background-color: #262634;
@@ -122,8 +123,57 @@
     -fx-text-fill: #dddddd;
 }
 
-.default-color0.chart-series-line { -fx-stroke: -accent; -fx-stroke-width: 3; }
-.default-color0.chart-line-symbol { -fx-background-color: -accent, white; }
+.trial-chart .default-color0.chart-series-line { -fx-stroke: -accent; -fx-stroke-width: 3; }
+.trial-chart .default-color0.chart-line-symbol { -fx-background-color: -accent, white; }
+.trial-chart .default-color1.chart-series-line { -fx-stroke: #888888; -fx-stroke-dash-array: 8 6; }
+.trial-chart .default-color1.chart-line-symbol { -fx-background-color: #888888; -fx-padding: 3; }
 
-.default-color1.chart-series-line { -fx-stroke: #888888; -fx-stroke-dash-array: 8 6; }
-.default-color1.chart-line-symbol { -fx-background-color: #888888; -fx-padding: 3; }
+.chart-bar { -fx-background-color: -accent; }
+
+.default-color0.chart-series-line { -fx-stroke: #e10600; }
+.default-color1.chart-series-line { -fx-stroke: #00a3e0; }
+.default-color2.chart-series-line { -fx-stroke: #ffd100; }
+.default-color3.chart-series-line { -fx-stroke: #2ecc71; }
+.default-color0.chart-line-symbol { -fx-background-color: #e10600, white; }
+.default-color1.chart-line-symbol { -fx-background-color: #00a3e0, white; }
+.default-color2.chart-line-symbol { -fx-background-color: #ffd100, white; }
+.default-color3.chart-line-symbol { -fx-background-color: #2ecc71, white; }
+
+.chart-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-pane {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+.scroll-bar .track {
+    -fx-background-color: #1a1a24;
+    -fx-background-radius: 4;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #555566;
+    -fx-background-radius: 4;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: -accent;
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}

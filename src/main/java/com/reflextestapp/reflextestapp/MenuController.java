@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
 import java.io.IOException;
+import java.util.Objects;
 
 public class MenuController {
     enum TestsList{
@@ -73,6 +74,18 @@ public class MenuController {
             controller.start(selected, descriptionLabel.getText());
         } catch(IOException exception){
             descriptionLabel.setText("Nie udało się wczytać ekranu testu.");
+            exception.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void openSummary() {
+        try {
+            Parent summaryView = FXMLLoader.load(
+                    Objects.requireNonNull(MenuController.class.getResource("summary-view.fxml"))
+            );
+            openButton.getScene().setRoot(summaryView);
+        } catch (IOException exception) {
             exception.printStackTrace();
         }
     }

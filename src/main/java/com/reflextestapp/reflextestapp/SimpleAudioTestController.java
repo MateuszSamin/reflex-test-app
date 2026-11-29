@@ -30,4 +30,5 @@ public class SimpleAudioTestController extends ReactionTestController {
     @Override protected void hideStimulus() { clip.stop(); }
     @Override protected String waitText()   { return "Czekaj na dźwięk…"; }
     @Override protected void onExit()       { clip.close(); }
+    @Override protected MenuController.TestsList testType() { return MenuController.TestsList.SIMPLE_AUDIO; }
 }

@@ -49,6 +49,8 @@ public class ChoiceVisualTestController extends ReactionTestController {
         return "Lewa lampka -> A, prawa lampka -> L";
     }
 
+    @Override protected MenuController.TestsList testType() { return MenuController.TestsList.CHOICE_VISUAL; }
+
     @Override
     protected boolean isReactionKey(KeyCode code) {
         return code == KeyCode.A || code == KeyCode.L;

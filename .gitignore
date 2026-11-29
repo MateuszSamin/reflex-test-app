@@ -3,6 +3,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+driverreflex-results.properties
 
 ### IntelliJ IDEA ###
 .idea/modules.xml

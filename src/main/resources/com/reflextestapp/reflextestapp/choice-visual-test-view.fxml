@@ -18,7 +18,7 @@
     <HBox fx:id="resultsBox" spacing="20" alignment="CENTER" visible="false" managed="false">
         <TableView fx:id="resultsTable" prefHeight="260" prefWidth="300" focusTraversable="false"/>
 
-        <LineChart fx:id="resultsChart" prefHeight="260" prefWidth="420" animated="false">
+        <LineChart fx:id="resultsChart" styleClass="trial-chart" prefHeight="260" prefWidth="420" animated="false">
             <xAxis>
                 <NumberAxis label="Próba" lowerBound="1" upperBound="10" tickUnit="1" autoRanging="false"/>
             </xAxis>
@@ -27,9 +27,9 @@
             </yAxis>
         </LineChart>
     </HBox>
-    <HBox fx:id="lampBox" alignment="CENTER" spacing="80">
-        <Circle fx:id="leftLamp"  radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>
-        <Circle fx:id="rightLamp" radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>
+    <HBox fx:id="lampBox" styleClass="lamp-housing" alignment="CENTER" spacing="80" maxWidth="-Infinity">
+        <Circle fx:id="leftLamp"  radius="70" fill="#555555" styleClass="lamp"/>
+        <Circle fx:id="rightLamp" radius="70" fill="#555555" styleClass="lamp"/>
     </HBox>
     <Button fx:id="actionButton" visible="false" focusTraversable="false"/>
 </VBox>

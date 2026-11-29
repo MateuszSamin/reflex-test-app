@@ -22,7 +22,7 @@
     <HBox fx:id="resultsBox" spacing="20" alignment="CENTER" visible="false" managed="false">
         <TableView fx:id="resultsTable" prefHeight="260" prefWidth="300" focusTraversable="false"/>
 
-        <LineChart fx:id="resultsChart" prefHeight="260" prefWidth="420" animated="false">
+        <LineChart fx:id="resultsChart" styleClass="trial-chart" prefHeight="260" prefWidth="420" animated="false">
             <xAxis>
                 <NumberAxis label="Próba" lowerBound="1" upperBound="10" tickUnit="1" autoRanging="false"/>
             </xAxis>

@@ -21,4 +21,5 @@ public class SimpleVisualTestController extends ReactionTestController {
     @Override protected void showStimulus() { lamp.setFill(LAMP_ON); }
     @Override protected void hideStimulus() { lamp.setFill(LAMP_OFF); }
     @Override protected String waitText()   { return "Czekaj na zielone światło…"; }
+    @Override protected MenuController.TestsList testType() { return MenuController.TestsList.SIMPLE_VISUAL; }
 }

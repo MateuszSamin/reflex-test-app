@@ -45,6 +45,7 @@ public abstract class ReactionTestController implements TestScreen {
     protected abstract void showStimulus();
     protected abstract void hideStimulus();
     protected abstract String waitText();
+    protected abstract MenuController.TestsList testType();
 
     protected void onExit() { }
     protected void showStimulusArea(boolean show) { }
@@ -157,9 +158,18 @@ public abstract class ReactionTestController implements TestScreen {
         if (!reactionTimes.isEmpty()) {
             fillChart(sum / reactionTimes.size());
         }
+        String saveInfo = "";
+        if (!reactionTimes.isEmpty()) {
+            boolean saved = ResultsStore.save(testType(),
+                    sum / reactionTimes.size(),
+                    Collections.min(reactionTimes),
+                    errors,
+                    reactionTimes);
+            saveInfo = saved ? "Wynik zapisany." : "Nie udało się zapisać wyniku.";
+        }
         showResults(true);
         showStimulusArea(false);
-        showMessage("Koniec testu.\n" + summary + "\nBłędy: " + errors + " z " + TEST_TRIALS,
+        showMessage("Koniec testu.\n" + summary + "\nBłędy: " + errors + " z " + TEST_TRIALS + "\n" + saveInfo,
                 "Wróć do menu", this::backToMenu);
     }
 

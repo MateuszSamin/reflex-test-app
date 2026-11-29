@@ -25,4 +25,5 @@
     <Button fx:id="openButton"
             text="Otwórz test"
             onAction="#openSelectedTest" />
+    <Button text="Podsumowanie wyników" onAction="#openSummary" styleClass="secondary"/>
 </VBox>
