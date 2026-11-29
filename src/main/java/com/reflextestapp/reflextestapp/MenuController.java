@@ -46,8 +46,8 @@ public class MenuController {
         String instruction = switch (selected){
             case SIMPLE_VISUAL -> "Naciśnij spację, gdy pojawi się zielone koło.";
             case SIMPLE_AUDIO -> "Naciśnij spację, gdy usłyszysz ton.";
-            case CHOICE_VISUAL -> "Naciśnij A dla koła albo L dla trójkąta.";
-            case CHOICE_AUDIO -> "Naciśnij A dla niskiego tonu albo L dla wysokiego.";
+            case CHOICE_VISUAL -> "Naciśnij A gdy zapali się lewe światło albo L gdy zapali się prawę światło.";
+            case CHOICE_AUDIO -> "Naciśnij A dla wysokiego tonu albo L dla niskiego.";
             default -> "";
         };
 
