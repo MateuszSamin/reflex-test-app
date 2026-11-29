@@ -14,11 +14,11 @@ public class HelloApplication extends Application {
         FXMLLoader loader = new FXMLLoader(
                 HelloApplication.class.getResource("menu-view.fxml")
         );
-        Scene scene = new Scene(loader.load(), 1020, 740);
+        Scene scene = new Scene(loader.load(), 1220, 540);
         scene.getStylesheets().add(
                 Objects.requireNonNull(HelloApplication.class.getResource("style.css")).toExternalForm()
         );
-        stage.setTitle("DriverReflex");
+        stage.setTitle("DriveReflex");
         stage.setScene(scene);
         stage.show();
     }

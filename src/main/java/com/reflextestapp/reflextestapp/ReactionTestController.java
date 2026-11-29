@@ -5,12 +5,15 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.chart.LineChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import javafx.util.Duration;
 
 import java.io.IOException;
@@ -25,6 +28,8 @@ public abstract class ReactionTestController implements TestScreen {
     @FXML protected Label infoLabel;
     @FXML protected Button actionButton;
     @FXML protected TableView<TrialResult> resultsTable;
+    @FXML protected HBox resultsBox;
+    @FXML protected LineChart<Number, Number> resultsChart;
 
     private final Random random = new Random();
     private final List<Double> reactionTimes = new ArrayList<>();
@@ -57,7 +62,7 @@ public abstract class ReactionTestController implements TestScreen {
         errors = 0;
         reactionTimes.clear();
         trials.clear();
-        showTable(false);
+        showResults(false);
         showStimulusArea(true);
         actionButton.setVisible(false);
         nextTrial();
@@ -149,7 +154,10 @@ public abstract class ReactionTestController implements TestScreen {
                 Collections.min(reactionTimes),
                 Collections.max(reactionTimes));
         resultsTable.getItems().setAll(trials);
-        showTable(true);
+        if (!reactionTimes.isEmpty()) {
+            fillChart(sum / reactionTimes.size());
+        }
+        showResults(true);
         showStimulusArea(false);
         showMessage("Koniec testu.\n" + summary + "\nBłędy: " + errors + " z " + TEST_TRIALS,
                 "Wróć do menu", this::backToMenu);
@@ -195,9 +203,26 @@ public abstract class ReactionTestController implements TestScreen {
         resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
     }
 
-    private void showTable(boolean show) {
-        resultsTable.setVisible(show);
-        resultsTable.setManaged(show);
+    private void showResults(boolean show) {
+        resultsBox.setVisible(show);
+        resultsBox.setManaged(show);
+    }
+
+    private void fillChart(double average) {
+        XYChart.Series<Number, Number> timesSeries = new XYChart.Series<>();
+        timesSeries.setName("Czas reakcji");
+        for (TrialResult trial : trials) {
+            if (trial.timeMs() != null) {
+                timesSeries.getData().add(new XYChart.Data<>(trial.number(), trial.timeMs()));
+            }
+        }
+
+        XYChart.Series<Number, Number> averageSeries = new XYChart.Series<>();
+        averageSeries.setName("Średnia");
+        averageSeries.getData().add(new XYChart.Data<>(1, average));
+        averageSeries.getData().add(new XYChart.Data<>(TEST_TRIALS, average));
+
+        resultsChart.getData().setAll(List.of(timesSeries, averageSeries));
     }
 
     @FXML

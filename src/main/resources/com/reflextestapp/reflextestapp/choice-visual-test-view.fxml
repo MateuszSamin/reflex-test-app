@@ -4,8 +4,10 @@
 
 <?import javafx.scene.shape.Circle?>
 <?import javafx.geometry.Insets?>
-<VBox   alignment="CENTER" spacing="24"
-        xmlns="http://javafx.com/javafx"
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<VBox alignment="CENTER" spacing="24"
+      xmlns="http://javafx.com/javafx"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.reflextestapp.reflextestapp.ChoiceVisualTestController"
       prefHeight="400.0" prefWidth="600.0">
@@ -13,8 +15,18 @@
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
     <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" styleClass="info"/>
-    <TableView fx:id="resultsTable" visible="false" managed="false"
-               prefHeight="220" maxWidth="420" focusTraversable="false"/>
+    <HBox fx:id="resultsBox" spacing="20" alignment="CENTER" visible="false" managed="false">
+        <TableView fx:id="resultsTable" prefHeight="260" prefWidth="300" focusTraversable="false"/>
+
+        <LineChart fx:id="resultsChart" prefHeight="260" prefWidth="420" animated="false">
+            <xAxis>
+                <NumberAxis label="Próba" lowerBound="1" upperBound="10" tickUnit="1" autoRanging="false"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Czas [ms]"/>
+            </yAxis>
+        </LineChart>
+    </HBox>
     <HBox fx:id="lampBox" alignment="CENTER" spacing="80">
         <Circle fx:id="leftLamp"  radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>
         <Circle fx:id="rightLamp" radius="70" fill="#555555" stroke="#222222" strokeWidth="4"/>

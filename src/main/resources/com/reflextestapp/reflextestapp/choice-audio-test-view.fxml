@@ -6,6 +6,9 @@
 <?import javafx.scene.layout.VBox?>
 
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.LineChart?>
 <VBox alignment="CENTER" spacing="24"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
@@ -15,7 +18,17 @@
     </padding>
 
     <Label fx:id="infoLabel" wrapText="true" textAlignment="CENTER" styleClass="info"/>
-    <TableView fx:id="resultsTable" visible="false" managed="false"
-               prefHeight="220" maxWidth="420" focusTraversable="false"/>
+    <HBox fx:id="resultsBox" spacing="20" alignment="CENTER" visible="false" managed="false">
+        <TableView fx:id="resultsTable" prefHeight="260" prefWidth="300" focusTraversable="false"/>
+
+        <LineChart fx:id="resultsChart" prefHeight="260" prefWidth="420" animated="false">
+            <xAxis>
+                <NumberAxis label="Próba" lowerBound="1" upperBound="10" tickUnit="1" autoRanging="false"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="Czas [ms]"/>
+            </yAxis>
+        </LineChart>
+    </HBox>
     <Button fx:id="actionButton" visible="false" focusTraversable="false"/>
 </VBox>

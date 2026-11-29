@@ -101,3 +101,29 @@
     -fx-text-fill: #dddddd;
     -fx-alignment: center;
 }
+
+.chart-plot-background {
+    -fx-background-color: #111111;
+}
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: #333333;
+}
+.axis {
+    -fx-tick-label-fill: #cccccc;
+}
+.axis-label {
+    -fx-text-fill: white;
+}
+.chart-legend {
+    -fx-background-color: transparent;
+}
+.chart-legend-item {
+    -fx-text-fill: #dddddd;
+}
+
+.default-color0.chart-series-line { -fx-stroke: -accent; -fx-stroke-width: 3; }
+.default-color0.chart-line-symbol { -fx-background-color: -accent, white; }
+
+.default-color1.chart-series-line { -fx-stroke: #888888; -fx-stroke-dash-array: 8 6; }
+.default-color1.chart-line-symbol { -fx-background-color: #888888; -fx-padding: 3; }
